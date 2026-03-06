@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picsart Bot Users - Profile Templates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: #1a1a1a;
+      border-bottom: 1px solid #2a2a2a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff6b9d, #c44bff, #7b5cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #888;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: #888;
+      cursor: pointer;
+    }
+
+    .start-creating {
+      background: linear-gradient(135deg, #ff6b9d, #c44bff);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .start-creating:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(196, 75, 255, 0.4);
+    }
+
+    .user-avatar-small {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #c44bff;
+    }
+
+    /* Bot Switcher */
+    .bot-switcher {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      background: #1a1a1a;
+      border-bottom: 1px solid #2a2a2a;
+      overflow-x: auto;
+    }
+
+    .bot-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      min-width: 80px;
+    }
+
+    .bot-tab:hover {
+      background: #2a2a2a;
+    }
+
+    .bot-tab.active {
+      background: #2a2a2a;
+      border-color: #c44bff;
+    }
+
+    .bot-tab img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #333;
+    }
+
+    .bot-tab.active img {
+      border-color: #c44bff;
+    }
+
+    .bot-tab span {
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .bot-tab.active span {
+      color: #fff;
+    }
+
+    /* Profile Container */
+    .profile-container {
+      max-width: 935px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+      align-items: flex-start;
+    }
+
+    .avatar-container {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #333;
+    }
+
+    .pro-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-handle {
+      color: #888;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .profile-bio {
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      max-width: 500px;
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .follow-btn {
+      background: linear-gradient(135deg, #ff6b9d, #c44bff);
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .follow-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(196, 75, 255, 0.4);
+    }
+
+    .share-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .share-btn:hover {
+      background: #2a2a2a;
+    }
+
+    /* Profile Tabs */
+    .profile-tabs {
+      display: flex;
+      border-bottom: 1px solid #2a2a2a;
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 16px 24px;
+      color: #888;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      color: #fff;
+    }
+
+    .tab.active {
+      color: #fff;
+      border-bottom-color: #c44bff;
+    }
+
+    /* Post Grid */
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .post-item {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1a1a1a;
+    }
+
+    .post-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .post-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .post-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .post-item:hover .post-overlay {
+      opacity: 1;
+    }
+
+    .post-stats {
+      display: flex;
+      gap: 24px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .post-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Category Badge */
+    .category-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .profile-bio {
+        max-width: 100%;
+      }
+
+      .profile-actions {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .post-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">Picsart</div>
+      <div class="nav-links">
+        <a href="#">AI Tools</a>
+        <a href="#">Photo Editor</a>
+        <a href="#">Video Editor</a>
+        <a href="#">Design</a>
+        <a href="#">Explore</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+      <button class="start-creating">Start creating</button>
+      <img class="user-avatar-small" id="navAvatar" src="" alt="User">
+    </div>
+  </nav>
+
+  <!-- Bot Switcher -->
+  <div class="bot-switcher" id="botSwitcher"></div>
+
+  <!-- Profile Container -->
+  <div class="profile-container">
+    <div class="profile-header">
+      <div class="avatar-container">
+        <img class="avatar" id="profileAvatar" src="" alt="Profile">
+        <span class="pro-badge">PRO</span>
+      </div>
+      <div class="profile-info">
+        <h1 class="profile-name" id="profileName"></h1>
+        <p class="profile-handle" id="profileHandle"></p>
+        <div class="profile-stats">
+          <div class="stat">
+            <div class="stat-value" id="postCount"></div>
+            <div class="stat-label">Posts</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="followerCount"></div>
+            <div class="stat-label">Followers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="followingCount"></div>
+            <div class="stat-label">Following</div>
+          </div>
+        </div>
+        <span class="category-badge" id="categoryBadge"></span>
+        <p class="profile-bio" id="profileBio"></p>
+        <div class="profile-actions">
+          <button class="follow-btn">Follow</button>
+          <button class="share-btn">Share</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-tabs">
+      <div class="tab active">Posts</div>
+      <div class="tab">Stickers</div>
+      <div class="tab">Collections</div>
+      <div class="tab">Likes</div>
+      <div class="tab">About</div>
+    </div>
+
+    <div class="post-grid" id="postGrid"></div>
+  </div>
+
+  <script>
+    const bots = [
+      {
+        id: 'daywithlex',
+        name: 'Alex Chen',
+        handle: '@DayWithAlex',
+        category: 'Lifestyle',
+        categoryColor: '#ff6b9d',
+        bio: 'Your daily dose of lifestyle inspiration ✨ Morning routines, self-care rituals, and the little moments that make life beautiful. Creating with Picsart every day.',
+        posts: 156,
+        followers: '24.5K',
+        following: 312,
+        avatar: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/3762879/pexels-photo-3762879.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1454806/pexels-photo-1454806.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/733857/pexels-photo-733857.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'wanderwithmaya',
+        name: 'Maya Wanderer',
+        handle: '@WanderWithMaya',
+        category: 'Travel',
+        categoryColor: '#4ecdc4',
+        bio: 'Exploring the world one destination at a time 🌍 Travel tips, hidden gems, and seasonal guides. Let me help you plan your next adventure!',
+        posts: 234,
+        followers: '89.2K',
+        following: 156,
+        avatar: 'https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/2662116/pexels-photo-2662116.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/2087391/pexels-photo-2087391.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/2559941/pexels-photo-2559941.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'levelupfeed',
+        name: 'Level Up',
+        handle: '@LevelUpFeed',
+        category: 'Gaming',
+        categoryColor: '#7b5cff',
+        bio: 'Your gateway to gaming culture 🎮 Latest trends, epic setups, and community highlights. Press start to join the adventure!',
+        posts: 312,
+        followers: '156K',
+        following: 89,
+        avatar: 'https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/7915357/pexels-photo-7915357.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/7862657/pexels-photo-7862657.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/4009599/pexels-photo-4009599.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/2728255/pexels-photo-2728255.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'picsartpride',
+        name: 'Picsart Pride',
+        handle: '@PicsartPride',
+        category: 'Community',
+        categoryColor: '#ff6b6b',
+        bio: 'Celebrating love, diversity, and creative expression 🏳️‍🌈 Amplifying LGBTQ+ voices and stories through art. Love is love.',
+        posts: 89,
+        followers: '67.8K',
+        following: 445,
+        avatar: 'https://plus.unsplash.com/premium_photo-1684952851033-5f4ba1bf96ae?fm=jpg&q=80&w=400&auto=format&fit=crop',
+        images: [
+          'https://images.pexels.com/photos/3807758/pexels-photo-3807758.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/4611699/pexels-photo-4611699.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/7468255/pexels-photo-7468255.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/3807541/pexels-photo-3807541.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/6393354/pexels-photo-6393354.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/4557398/pexels-photo-4557398.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'weddingbypicsart',
+        name: 'Wedding by Picsart',
+        handle: '@WeddingByPicsart',
+        category: 'Wedding',
+        categoryColor: '#f8b4d9',
+        bio: 'Making your special day even more magical 💍 Wedding inspiration, planning tips, and beautiful moments. Your love story deserves the spotlight.',
+        posts: 178,
+        followers: '45.3K',
+        following: 234,
+        avatar: 'https://images.pexels.com/photos/1244627/pexels-photo-1244627.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/169198/pexels-photo-169198.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1043902/pexels-photo-1043902.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/265722/pexels-photo-265722.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1128782/pexels-photo-1128782.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'brandremixed',
+        name: 'Brand Remixed',
+        handle: '@BrandRemixed',
+        category: 'Design',
+        categoryColor: '#ffd93d',
+        bio: 'Famous brands reimagined 🎨 Exploring iconic logos and commercials through different creative styles. Design meets pop culture.',
+        posts: 98,
+        followers: '112K',
+        following: 67,
+        avatar: 'https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1762851/pexels-photo-1762851.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1591060/pexels-photo-1591060.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/4348401/pexels-photo-4348401.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/933964/pexels-photo-933964.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      },
+      {
+        id: 'platedbypicsart',
+        name: 'Plated by Picsart',
+        handle: '@PlatedByPicsart',
+        category: 'Food',
+        categoryColor: '#2d6a4f',
+        bio: 'Where culinary art meets visual storytelling 🍽️ Recipes, food photography, and the real dish reveal. Taste with your eyes first.',
+        posts: 267,
+        followers: '78.9K',
+        following: 189,
+        avatar: 'https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=400',
+        images: [
+          'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1640772/pexels-photo-1640772.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/357573/pexels-photo-357573.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=600',
+          'https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600'
+        ]
+      }
+    ];
+
+    let currentBot = 0;
+
+    function renderBotSwitcher() {
+      const switcher = document.getElementById('botSwitcher');
+      switcher.innerHTML = bots.map((bot, index) => `
+        <div class="bot-tab ${index === currentBot ? 'active' : ''}" onclick="switchBot(${index})">
+          <img src="${bot.avatar}" alt="${bot.name}">
+          <span>${bot.handle.replace('@', '')}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderProfile() {
+      const bot = bots[currentBot];
+      
+      document.getElementById('navAvatar').src = bot.avatar;
+      document.getElementById('profileAvatar').src = bot.avatar;
+      document.getElementById('profileName').textContent = bot.name;
+      document.getElementById('profileHandle').textContent = bot.handle;
+      document.getElementById('postCount').textContent = bot.posts;
+      document.getElementById('followerCount').textContent = bot.followers;
+      document.getElementById('followingCount').textContent = bot.following;
+      document.getElementById('profileBio').textContent = bot.bio;
+      
+      const badge = document.getElementById('categoryBadge');
+      badge.textContent = bot.category;
+      badge.style.background = bot.categoryColor + '20';
+      badge.style.color = bot.categoryColor;
+
+      const grid = document.getElementById('postGrid');
+      grid.innerHTML = bot.images.map(img => `
+        <div class="post-item">
+          <img src="${img}" alt="Post" loading="lazy">
+          <div class="post-overlay">
+            <div class="post-stats">
+              <div class="post-stat">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                ${Math.floor(Math.random() * 5000) + 500}
+              </div>
+              <div class="post-stat">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z"/>
+                </svg>
+                ${Math.floor(Math.random() * 200) + 20}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchBot(index) {
+      currentBot = index;
+      renderBotSwitcher();
+      renderProfile();
+    }
+
+    // Initialize
+    renderBotSwitcher();
+    renderProfile();
+  </script>
+</body>
+</html>
